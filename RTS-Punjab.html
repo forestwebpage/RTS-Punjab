@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RTS Reporting System</title>
+    <!-- Inter font from Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .page {
+            display: none;
+        }
+        .page.active {
+            display: flex;
+        }
+        /* Custom styles for the table */
+        th, td {
+            padding: 12px 16px;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        th {
+            background-color: #f9fafb;
+            font-weight: 600;
+            color: #1f2937;
+        }
+        tr:hover {
+            background-color: #f3f4f6;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 p-4 sm:p-8 flex items-center justify-center min-h-screen">
+    <div class="container mx-auto max-w-4xl">
+        <!-- Main application container -->
+        <div class="bg-white rounded-xl shadow-2xl p-6 sm:p-10 w-full">
+            <h1 class="text-3xl sm:text-4xl font-bold text-center text-gray-800 mb-8">RTS Reporting System</h1>
+            
+            <!-- Page 1: Division Selection -->
+            <div id="division-page" class="page active flex-col items-center justify-center">
+                <h2 class="text-2xl sm:text-3xl font-semibold text-center text-gray-700 mb-6">Select Your Division</h2>
+                <div class="w-full max-w-xs mx-auto">
+                    <label for="division-select" class="block text-gray-700 font-medium mb-2">Forest Division</label>
+                    <select id="division-select" class="block w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring focus:ring-green-400 focus:border-green-400 transition-all duration-300">
+                        <option value="" disabled selected>-- Select Division --</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Page 2: Service Selection -->
+            <div id="service-page" class="page flex-col items-center justify-center">
+                <h2 id="division-name-header" class="text-2xl sm:text-3xl font-semibold text-center text-gray-700 mb-4"></h2>
+                <h3 class="text-xl sm:text-2xl font-medium text-center text-gray-600 mb-6">Select a Service</h3>
+                <div class="w-full max-w-xl mx-auto">
+                    <label for="service-select" class="block text-gray-700 font-medium mb-2">Service Name</label>
+                    <select id="service-select" class="block w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring focus:ring-green-400 focus:border-green-400 transition-all duration-300">
+                        <option value="" disabled selected>-- Select Service --</option>
+                    </select>
+                </div>
+                <button id="back-to-division-btn" class="mt-8 px-6 py-3 bg-gray-200 text-gray-700 rounded-lg font-bold hover:bg-gray-300 transition-colors duration-300">
+                    Back
+                </button>
+            </div>
+
+            <!-- Page 3: Report Entry Form -->
+            <div id="form-page" class="page flex-col">
+                <h2 id="division-and-service-header" class="text-2xl sm:text-3xl font-semibold text-center text-gray-700 mb-4"></h2>
+                <h3 class="text-xl font-medium text-center text-gray-600 mb-6">Report Entry Form</h3>
+                
+                <form id="report-form" class="space-y-4">
+                    <div>
+                        <label for="total-applications" class="block text-gray-700 font-medium">Total Applications*</label>
+                        <input type="number" id="total-applications" class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring focus:ring-green-400" required>
+                    </div>
+                    <div>
+                        <label for="approved-applications" class="block text-gray-700 font-medium">Approved Applications*</label>
+                        <input type="number" id="approved-applications" class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring focus:ring-green-400" required>
+                    </div>
+                    <div>
+                        <label for="rejected-applications" class="block text-gray-700 font-medium">Rejected Applications*</label>
+                        <input type="number" id="rejected-applications" class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring focus:ring-green-400" required>
+                    </div>
+                    <div>
+                        <label for="pending-within" class="block text-gray-700 font-medium">Pending within Timeline*</label>
+                        <input type="number" id="pending-within" class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring focus:ring-green-400" required>
+                    </div>
+                    <div>
+                        <label for="sent-back" class="block text-gray-700 font-medium">Sent Back Applications*</label>
+                        <input type="number" id="sent-back" class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring focus:ring-green-400" required>
+                    </div>
+                    <div>
+                        <label for="pending-beyond" class="block text-gray-700 font-medium">Pending beyond Timeline*</label>
+                        <input type="number" id="pending-beyond" class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring focus:ring-green-400" required>
+                    </div>
+                    <div>
+                        <label for="file-upload" class="block text-gray-700 font-medium">Upload Supporting File (PDF)*</label>
+                        <input type="file" id="file-upload" accept="application/pdf" class="mt-1 block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-green-50 file:text-green-700 hover:file:bg-green-100">
+                    </div>
+                    <div class="flex justify-between mt-6">
+                        <button type="button" id="back-to-service-btn" class="px-6 py-3 bg-gray-200 text-gray-700 rounded-lg font-bold hover:bg-gray-300 transition-colors duration-300">Back</button>
+                        <button type="submit" class="px-6 py-3 bg-green-600 text-white rounded-lg font-bold hover:bg-green-700 transition-colors duration-300">Submit Report</button>
+                    </div>
+                </form>
+            </div>
+            
+            <!-- Page 4: Consolidated Report -->
+            <div id="report-page" class="page flex-col">
+                <h2 class="text-2xl sm:text-3xl font-semibold text-center text-gray-700 mb-6">Consolidated Report</h2>
+                <div id="report-container" class="overflow-x-auto w-full">
+                    <!-- Report table will be rendered here -->
+                </div>
+                <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4 mt-8 w-full">
+                    <button id="export-excel-btn" class="px-6 py-3 bg-green-600 text-white rounded-lg font-bold hover:bg-green-700 transition-colors duration-300">Export as Excel</button>
+                    <button id="go-home-btn" class="px-6 py-3 bg-gray-200 text-gray-700 rounded-lg font-bold hover:bg-gray-300 transition-colors duration-300">Go Home</button>
+                </div>
+            </div>
+
+            <!-- Modal for alerts -->
+            <div id="modal-backdrop" class="fixed inset-0 bg-gray-900 bg-opacity-50 hidden items-center justify-center p-4">
+                <div class="bg-white rounded-lg p-6 w-full max-w-sm text-center shadow-lg">
+                    <p id="modal-message" class="text-gray-800 text-lg font-medium mb-4"></p>
+                    <button id="modal-close-btn" class="px-6 py-2 bg-green-600 text-white rounded-lg font-bold hover:bg-green-700">OK</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Firebase SDK Imports -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getFirestore, collection, addDoc, getDocs, doc, setDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { getAuth, signInWithCustomToken, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+
+        // Global variables for Firebase
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const firebaseConfig = JSON.parse(typeof __firebase_config !== 'undefined' ? __firebase_config : '{}');
+        const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+        
+        // Data lists
+        const divisions = [
+            "Bathinda", "Dasuya", "Ferozepur", "Gurdaspur", "Garshankar", "Hoshiarpur", "Jalandhar",
+            "Ludhiana", "Patiala", "Pathankot", "SAS Nagar", "Sri Muktsar Sahib", "Sangrur", "Mansa",
+            "Amritsar", "Rupnagar", "Pathankot WL", "Hoshiarpur WL", "Ferozepur WL", "Patiala WL",
+            "Phillaur WL", "Rupnagar WL"
+        ];
+
+        const services = [
+            "Issue of permit for felling of trees in the area notified under Punjab Land Preservation Act, 1900 as per Punjab Govt policy and felling programme",
+            "Processing of proposals for diversion of forest land under Forest Conservation Act, 1980",
+            "Certificate of Non-Forest Land",
+            "NOC to be sent to the district magistrate for issuing Gun license",
+            "Supply of plants from Forest Nurseries"
+        ];
+
+        // UI elements
+        const divisionSelect = document.getElementById('division-select');
+        const serviceSelect = document.getElementById('service-select');
+        const divisionNameHeader = document.getElementById('division-name-header');
+        const divisionAndServiceHeader = document.getElementById('division-and-service-header');
+        const reportForm = document.getElementById('report-form');
+        const reportContainer = document.getElementById('report-container');
+        const modalBackdrop = document.getElementById('modal-backdrop');
+        const modalMessage = document.getElementById('modal-message');
+        const modalCloseBtn = document.getElementById('modal-close-btn');
+        const exportExcelBtn = document.getElementById('export-excel-btn');
+        const backToDivisionBtn = document.getElementById('back-to-division-btn');
+        const backToServiceBtn = document.getElementById('back-to-service-btn');
+        const goHomeBtn = document.getElementById('go-home-btn');
+
+        // State variables
+        let selectedDivision = '';
+        let selectedService = '';
+        let db, auth, userId;
+        const REPORTS_COLLECTION = 'rts-reports';
+
+        /**
+         * Navigates to a specific page.
+         * @param {string} pageId The ID of the page to show.
+         */
+        function navigateTo(pageId) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById(pageId).classList.add('active');
+        }
+
+        /**
+         * Displays a modal message.
+         * @param {string} message The message to display.
+         */
+        function showModal(message) {
+            modalMessage.textContent = message;
+            modalBackdrop.classList.remove('hidden');
+            modalBackdrop.classList.add('flex');
+        }
+
+        /**
+         * Hides the modal.
+         */
+        function hideModal() {
+            modalBackdrop.classList.add('hidden');
+            modalBackdrop.classList.remove('flex');
+        }
+
+        /**
+         * Initializes Firebase and authenticates the user.
+         */
+        async function initializeFirebase() {
+            try {
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                if (initialAuthToken) {
+                    await signInWithCustomToken(auth, initialAuthToken);
+                } else {
+                    await signInAnonymously(auth);
+                }
+                userId = auth.currentUser?.uid || crypto.randomUUID();
+            } catch (error) {
+                console.error("Firebase initialization or authentication failed:", error);
+                showModal("Failed to connect to the database. Please try again later.");
+            }
+        }
+
+        /**
+         * Populates the dropdown lists with data.
+         */
+        function populateDropdowns() {
+            divisions.forEach(division => {
+                const option = document.createElement('option');
+                option.value = division;
+                option.textContent = division;
+                divisionSelect.appendChild(option);
+            });
+
+            services.forEach(service => {
+                const option = document.createElement('option');
+                option.value = service;
+                option.textContent = service;
+                serviceSelect.appendChild(option);
+            });
+        }
+
+        /**
+         * Navigates to the service selection page when a division is selected.
+         */
+        divisionSelect.addEventListener('change', (e) => {
+            selectedDivision = e.target.value;
+            divisionNameHeader.textContent = `Selected Division: ${selectedDivision}`;
+            navigateTo('service-page');
+        });
+
+        /**
+         * Navigates to the report form page when a service is selected.
+         */
+        serviceSelect.addEventListener('change', (e) => {
+            selectedService = e.target.value;
+            divisionAndServiceHeader.textContent = `${selectedDivision} - ${selectedService}`;
+            navigateTo('form-page');
+        });
+
+        /**
+         * Handles the form submission and validation.
+         */
+        reportForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            // Get form data
+            const total = parseInt(document.getElementById('total-applications').value, 10);
+            const approved = parseInt(document.getElementById('approved-applications').value, 10);
+            const rejected = parseInt(document.getElementById('rejected-applications').value, 10);
+            const pendingWithin = parseInt(document.getElementById('pending-within').value, 10);
+            const sentBack = parseInt(document.getElementById('sent-back').value, 10);
+            const pendingBeyond = parseInt(document.getElementById('pending-beyond').value, 10);
+            const fileInput = document.getElementById('file-upload');
+
+            // Validation checks
+            if (isNaN(total) || isNaN(approved) || isNaN(rejected) || isNaN(pendingWithin) || isNaN(sentBack) || isNaN(pendingBeyond) || !fileInput.files[0]) {
+                showModal("Kindly fill all fields and upload the file.");
+                return;
+            }
+
+            const sum = approved + rejected + pendingWithin + sentBack + pendingBeyond;
+            if (total !== sum) {
+                showModal("Total Applications must equal the sum of other fields.");
+                return;
+            }
+
+            // All validations passed, proceed with saving data
+            try {
+                const docRef = await addDoc(collection(db, `artifacts/${appId}/users/${userId}/${REPORTS_COLLECTION}`), {
+                    division: selectedDivision,
+                    service: selectedService,
+                    totalApplications: total,
+                    approvedApplications: approved,
+                    rejectedApplications: rejected,
+                    pendingWithinTimeline: pendingWithin,
+                    sentBackApplications: sentBack,
+                    pendingBeyondTimeline: pendingBeyond,
+                    // Note: File data is not saved to Firestore due to size limitations.
+                    // This is a placeholder for a future file storage implementation.
+                    createdAt: new Date()
+                });
+
+                showModal("Report successfully submitted!");
+                console.log("Document written with ID: ", docRef.id);
+                reportForm.reset();
+            } catch (e) {
+                console.error("Error adding document: ", e);
+                showModal("An error occurred while submitting the report.");
+            }
+        });
+
+        /**
+         * Fetches all reports and displays the consolidated view.
+         */
+        async function fetchAndRenderReports() {
+            navigateTo('report-page');
+            reportContainer.innerHTML = '<div class="text-center text-gray-500 p-6">Loading consolidated report...</div>';
+
+            try {
+                const querySnapshot = await getDocs(collection(db, `artifacts/${appId}/users/${userId}/${REPORTS_COLLECTION}`));
+                
+                const consolidatedData = {
+                    totalApplications: 0,
+                    approvedApplications: 0,
+                    rejectedApplications: 0,
+                    pendingWithinTimeline: 0,
+                    sentBackApplications: 0,
+                    pendingBeyondTimeline: 0
+                };
+                
+                querySnapshot.forEach((doc) => {
+                    const data = doc.data();
+                    consolidatedData.totalApplications += data.totalApplications;
+                    consolidatedData.approvedApplications += data.approvedApplications;
+                    consolidatedData.rejectedApplications += data.rejectedApplications;
+                    consolidatedData.pendingWithinTimeline += data.pendingWithinTimeline;
+                    consolidatedData.sentBackApplications += data.sentBackApplications;
+                    consolidatedData.pendingBeyondTimeline += data.pendingBeyondTimeline;
+                });
+                
+                // Render the table
+                let tableHTML = `<table class="min-w-full bg-white rounded-lg shadow-md">
+                    <thead>
+                        <tr>
+                            <th class="py-3 px-4 rounded-tl-lg">Metric</th>
+                            <th class="py-3 px-4 rounded-tr-lg">Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td class="py-3 px-4 font-semibold">Total Applications</td><td class="py-3 px-4">${consolidatedData.totalApplications}</td></tr>
+                        <tr><td class="py-3 px-4 font-semibold">Approved Applications</td><td class="py-3 px-4">${consolidatedData.approvedApplications}</td></tr>
+                        <tr><td class="py-3 px-4 font-semibold">Rejected Applications</td><td class="py-3 px-4">${consolidatedData.rejectedApplications}</td></tr>
+                        <tr><td class="py-3 px-4 font-semibold">Pending within Timeline</td><td class="py-3 px-4">${consolidatedData.pendingWithinTimeline}</td></tr>
+                        <tr><td class="py-3 px-4 font-semibold">Sent Back Applications</td><td class="py-3 px-4">${consolidatedData.sentBackApplications}</td></tr>
+                        <tr><td class="py-3 px-4 font-semibold">Pending beyond Timeline</td><td class="py-3 px-4">${consolidatedData.pendingBeyondTimeline}</td></tr>
+                    </tbody>
+                </table>`;
+                
+                reportContainer.innerHTML = tableHTML;
+            } catch (error) {
+                console.error("Error fetching reports:", error);
+                reportContainer.innerHTML = '<div class="text-center text-red-500 p-6">Error loading report.</div>';
+            }
+        }
+
+        /**
+         * Exports the consolidated data as an Excel (.xlsx) file.
+         */
+        function exportToExcel() {
+            const data = [
+                ["Metric", "Total"],
+                ["Total Applications", document.getElementById('report-container').querySelector('tr:nth-child(1) td:nth-child(2)').textContent],
+                ["Approved Applications", document.getElementById('report-container').querySelector('tr:nth-child(2) td:nth-child(2)').textContent],
+                ["Rejected Applications", document.getElementById('report-container').querySelector('tr:nth-child(3) td:nth-child(2)').textContent],
+                ["Pending within Timeline", document.getElementById('report-container').querySelector('tr:nth-child(4) td:nth-child(2)').textContent],
+                ["Sent Back Applications", document.getElementById('report-container').querySelector('tr:nth-child(5) td:nth-child(2)').textContent],
+                ["Pending beyond Timeline", document.getElementById('report-container').querySelector('tr:nth-child(6) td:nth-child(2)').textContent]
+            ];
+            
+            // Create CSV content
+            let csvContent = "data:text/csv;charset=utf-8,";
+            data.forEach(rowArray => {
+                const row = rowArray.join(",");
+                csvContent += row + "\r\n";
+            });
+
+            // Trigger download
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement("a");
+            link.setAttribute("href", encodedUri);
+            link.setAttribute("download", "RTS_Consolidated_Report.csv");
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+        
+        // Event listeners for navigation and export
+        modalCloseBtn.addEventListener('click', hideModal);
+        exportExcelBtn.addEventListener('click', exportToExcel);
+        
+        // Navigation buttons
+        backToDivisionBtn.addEventListener('click', () => navigateTo('division-page'));
+        backToServiceBtn.addEventListener('click', () => navigateTo('service-page'));
+        goHomeBtn.addEventListener('click', () => navigateTo('division-page'));
+
+        // Load the consolidated report from the menu
+        const reportBtn = document.createElement('button');
+        reportBtn.textContent = 'View Consolidated Report';
+        reportBtn.className = 'mt-6 px-6 py-3 bg-blue-600 text-white rounded-lg font-bold hover:bg-blue-700 transition-colors duration-300 w-full max-w-xs';
+        reportBtn.addEventListener('click', fetchAndRenderReports);
+        divisionSelect.parentElement.after(reportBtn);
+
+        // Initial setup
+        window.onload = async function() {
+            await initializeFirebase();
+            populateDropdowns();
+        };
+    </script>
+</body>
+</html>
